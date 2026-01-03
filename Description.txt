@@ -1,0 +1,19 @@
+A. Methodology & Approach
+
+Data Structure: We utilized pandas DataFrames to create a structured ledger of every transaction. This allows for scalability and future auditing of expenses.
+Settlement Algorithm: The core logic uses a Greedy Minimization Algorithm.
+Calculated the "Net Balance" for every user (Total Paid - Total Consumed).
+Separated users into two stacks: Debtors (Negative Balance) and Creditors (Positive Balance).
+Iteratively matched the largest debtor with the largest creditor to minimize the total number of transactions required to settle up.
+
+B. Data Processing & Edge Cases
+
+Preprocessing: User inputs are stripped of whitespace to prevent " Alice" and "Alice" being treated as different entities.
+Edge Case - Uneven Splits: The system handles scenarios where not everyone participates in an expense (e.g., Bob pays for a taxi only for himself and Charlie).
+Edge Case - Floating Point Precision: Financial calculations often result in infinite decimals (e.g., 100/3 = 33.333...). We implemented round(x, 2) logic during the settlement phase to ensure currency formatting remains standard.
+
+C. Insights from the Model
+
+The integrated Matplotlib visualizations provide two key insights:
+Spending Volume: A bar chart revealing the "High Spenders" (Payers) versus "Passive Consumers."
+Debt Health: A horizontal diverging bar chart (Red/Green) that instantly visualizes who is "in the red" (owes money) versus who is "in the green" (owed money).
